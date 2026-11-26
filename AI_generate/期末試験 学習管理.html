@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>期末試験 学習管理</title>
+<style>
+:root{--bg:#f4f6f9;--cd:#fff;--tx:#1b2430;--mu:#5b6675;--ac:#2a6fdb;--ln:#d9dfe7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--cd:#1d2229;--tx:#e8ecf1;--mu:#98a2b0;--ac:#6ea8fe;--ln:#2d3540;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171c;--cd:#1d2229;--tx:#e8ecf1;--mu:#98a2b0;--ac:#6ea8fe;--ln:#2d3540;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Hiragino Sans","Noto Sans JP",Meiryo,system-ui,sans-serif;padding-bottom:70px}
+main{max-width:880px;margin:0 auto;padding:14px}h1{font-size:18px;margin:0}h2{font-size:16px;margin:0 0 8px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mu{color:var(--mu);font-size:13px}.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mu);flex:1;min-width:110px}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;max-width:100%}
+button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:600}button.g{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+input[type=checkbox]{min-height:24px;width:24px;height:24px}textarea{width:100%;box-sizing:border-box}
+.bar{height:10px;border-radius:6px;background:var(--ln);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--cd);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border-radius:0;background:none;color:var(--mu);font-size:12px;min-height:56px;padding:4px}nav button.on{color:var(--ac)}
+.tag{font-size:11px;border:1px solid var(--ln);border-radius:8px;padding:0 6px;color:var(--mu)}.done{text-decoration:line-through;opacity:.6}
+.medal{--c:#999;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-weight:700;position:relative;overflow:hidden;color:#fff;text-shadow:0 1px 2px #0006;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 65%,#fff),var(--c) 50%,color-mix(in srgb,var(--c) 55%,#000));border:3px solid color-mix(in srgb,var(--c) 60%,#000)}
+.medal.big{width:120px;height:120px;font-size:26px}.medal.m0{background:var(--bg);border:2px dashed var(--ln);color:var(--mu);text-shadow:none}
+.m5,.m6{box-shadow:0 0 10px color-mix(in srgb,var(--c) 55%,transparent)}.m7{box-shadow:inset 0 0 0 4px #fff3,0 0 12px color-mix(in srgb,var(--c) 60%,transparent)}
+.m8{box-shadow:inset 0 0 0 4px #fff4,inset 0 0 0 7px #0003,0 0 18px color-mix(in srgb,var(--c) 70%,transparent)}
+.m4::after,.m7::after,.m8::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,#fff6 50%,transparent 62%);transform:translateX(-110%);animation:sh 4s infinite}
+@keyframes sh{40%,100%{transform:translateX(110%)}}.pop{animation:pop .7s}@keyframes pop{50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+.ov{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:9;padding:20px}.ov .card{max-width:340px;margin:0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:80px;background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:20px;display:none;z-index:10;max-width:90%}
+.err{border-color:#c0392b}.mdl{display:block;margin:0 auto}.gw{filter:drop-shadow(0 0 5px var(--c))}.an{animation:gl 3s ease-in-out infinite}@keyframes gl{50%{filter:drop-shadow(0 0 12px var(--c))}}.mw{position:relative;margin:0 auto}.mw svg{display:block}.k2 svg{filter:drop-shadow(0 0 3px var(--c))}.k3 svg{filter:drop-shadow(0 0 5px var(--c))}.k4 svg{filter:drop-shadow(0 0 7px var(--c))}.k5 svg,.k6 svg,.k7 svg,.k8 svg{filter:drop-shadow(0 0 8px var(--c));animation:br 3s ease-in-out infinite}.k6 svg{animation-duration:2.6s}.k7 svg{animation-duration:2.2s}.k8 svg{animation-duration:1.8s}@keyframes br{50%{filter:drop-shadow(0 0 16px var(--c)) brightness(1.12)}}.au{animation:ap 3s ease-in-out infinite}@keyframes ap{50%{opacity:.5}}.ry,.ob,.spl{transform-box:view-box;transform-origin:50% 50%;animation:rot 30s linear infinite}.ry.f{animation-duration:14s}.spl{animation-duration:18s;animation-direction:reverse}@keyframes rot{to{transform:rotate(360deg)}}.cb{animation:cb 2.4s ease-in-out infinite}@keyframes cb{50%{filter:brightness(1.4)}}.tw{transform-box:fill-box;transform-origin:center;animation:tw 2.2s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.3;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}.shn{animation:sw 5s ease-in-out infinite}@keyframes sw{0%{transform:translateX(0)}45%,100%{transform:translateX(200px)}}.mw.pop{animation:pop 1s}.mw.pop::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--c);animation:rg 1.2s ease-out forwards}@keyframes rg{from{transform:scale(.7);opacity:.9}to{transform:scale(1.9);opacity:0}}
+</style></head><body><div id="app"></div><div id="toast"></div><script>
+const SUBJ=['数学α','数学β','現代文','古文','漢文','英語1','英語2','世界史','地理','政経','生物','化学','物理','情報'];
+const UL=[['page','ページ'],['sheet','枚'],['chapter','章'],['question','問題／問'],['other','その他']];
+const RANKS=[['unranked',0,'#9aa3b2'],['iron',1,'#8B8B8B'],['bronze',10,'#B87333'],['silver',25,'#C0C0C0'],['gold',40,'#D4AF37'],['platinum',55,'#34A4B3'],['diamond',70,'#B489C4'],['ascendant',80,'#229D63'],['immortal',90,'#B82841']];
+const TABS=[['home','ホーム'],['sch','予定'],['log','記録'],['ana','一覧'],['med','メダル'],['set','設定']];
+const KEY='kimatsu-study-v1',$=i=>document.getElementById(i);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=n=>String(n).padStart(2,'0'),dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate())};
+const fd=t=>{const d=new Date(t);return d.getFullYear()+'/'+P(d.getMonth()+1)+'/'+P(d.getDate())+' '+P(d.getHours())+':'+P(d.getMinutes())};
+const fm=ms=>{const m=Math.round(ms/6e4);return m>=60?Math.floor(m/60)+'時間'+P(m%60)+'分':m+'分'};
+const hms=ms=>{const s=Math.floor(ms/1e3);return P(Math.floor(s/3600))+':'+P(Math.floor(s/60)%60)+':'+P(s%60)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const def=()=>({subs:SUBJ.map((n,i)=>({id:i,name:n,exam:'',pri:2,t:{},on:'',ot:0})),logs:[],sess:[],plans:[],cfg:{min:60,days:[0,1,2,3,4,5,6]},timer:null,ranks:{},last:{sid:0,round:1,unit:'page'},theme:''});
+const valid=o=>o&&Array.isArray(o.subs)&&o.subs.length&&o.subs.every(s=>s&&typeof s.name=='string'&&s.t)&&Array.isArray(o.logs)&&o.logs.every(l=>l&&Array.isArray(l.items)&&typeof l.at=='number')&&Array.isArray(o.sess)&&Array.isArray(o.plans)&&o.cfg&&Array.isArray(o.cfg.days);
+let S,noSave=false,loadErr='';
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(!valid(o))throw 0;S=Object.assign(def(),o)}else S=def()}catch(e){loadErr='保存データを読み込めませんでした。既存データは上書きしないよう保存を停止しています。設定タブから正しいバックアップを復元できます。';S=def();noSave=true}
+let tab='home',ED=null,PV='day',POP=false,dump='',F={sid:'',day:'',round:'',res:''};
+const sub=i=>S.subs.find(s=>s.id==i),UN=Object.fromEntries(UL);
+const opts=(a,v)=>a.map(([k,t])=>`<option value="${k}"${k==v?' selected':''}>${E(t)}</option>`).join('');
+const subOpts=v=>opts(S.subs.map(s=>[s.id,s.name]),v);
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3200)}
+function ask(m){return new Promise(r=>{const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><p>${E(m)}</p><div class="row"><button class="g" id="n">キャンセル</button><button id="y">OK</button></div></div>`;document.body.appendChild(d);d.querySelector('#n').onclick=()=>{d.remove();r(false)};d.querySelector('#y').onclick=()=>{d.remove();r(true)}})}
+function save(){if(noSave){toast('読み込みエラーのため保存は停止中です');return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('保存に失敗しました。設定タブでエクスポートして控えてください')}}
+/* 集計 */
+const tlist=s=>[...['page','sheet','chapter','question'].filter(u=>s.t[u]>0).map(u=>[u,s.t[u]]),...(s.on&&s.ot>0?[['o:'+s.on,s.ot]]:[])];
+const dset=(sid,r,uk)=>{const z=new Set();S.logs.forEach(l=>{if(l.sid==sid&&l.r==r&&l.uk==uk&&l.ok)l.items.forEach(x=>z.add(x))});return z};
+function pct(s,r=1){if(S.dbg&&r==1)return RANKS[s.id%9][1];const t=tlist(s);return t.length?t.reduce((a,[u,n])=>a+Math.min(1,dset(s.id,r,u).size/n),0)/t.length*100:null}
+const rcnt=(s,r)=>new Set(S.logs.filter(l=>l.sid==s.id&&l.r==r&&l.ok).flatMap(l=>l.items.map(x=>l.uk+'|'+x))).size;
+function ovr(){const p=S.subs.map(s=>pct(s)).filter(x=>x!=null);return{p:p.length?p.reduce((a,b)=>a+b)/p.length:null,n:p.length}}
+const rk=p=>{let k=0;if(p!=null)RANKS.forEach((x,i)=>{if(p>=x[1])k=i});return k};
+const rinfo=p=>{const i=rk(p),n=RANKS[i+1];return p==null?'目標未設定':RANKS[i][0]+(n?` ・次の ${n[0]} まであと ${(n[1]-p).toFixed(1)}%`:' ・最高ランク')};
+const sumMs=f=>S.sess.filter(f).reduce((a,x)=>a+x.ms,0);
+const wk=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return +d};
+const tMs=()=>S.timer?S.timer.acc+(S.timer.since?Date.now()-S.timer.since:0):0;
+function commit(r=true){const up=[],ks=[['all',ovr().p,'全体'],...S.subs.map(s=>['s'+s.id,pct(s),s.name])];if(!S.dbg)ks.forEach(([k,p,n])=>{const i=rk(p);if(S.ranks[k]!==undefined&&i>S.ranks[k])up.push(n+' → '+RANKS[i][0]);S.ranks[k]=i});POP=up.length>0;if(POP)toast('ランクアップ！ '+up.join('、'));save();if(r)render()}
+const SH=[null,'50,12 74,24 74,76 50,88 26,76 26,24','16,24 84,24 50,86','50,10 86,50 50,90 14,50','50,10 88,38 74,84 26,84 12,38','50,8 86,29 86,71 50,92 14,71 14,29','36,12 64,12 88,36 88,64 64,88 36,88 12,64 12,36','50,8 86,44 50,94 14,44','50,4 61,39 96,50 61,61 50,96 39,61 4,50 39,39'];
+let MID=0;const PAL=[null,['#d5d9de','#8B8B8B','#3a3e45'],['#F0B56B','#B87333','#6b3f14'],['#FFFFFF','#C0C0C0','#6f7780'],['#FFE27A','#E3A72B','#9a5a0c'],['#8fe6f2','#34A4B3','#17616c'],['#e6c6f2','#B489C4','#5f3580'],['#8ff0be','#229D63','#0c5133'],['#ff6b87','#B82841','#6a0f27']];
+const SP=(x,y,s)=>`<path class="tw" d="M${x} ${y-s}Q${x} ${y} ${x+s} ${y}Q${x} ${y} ${x} ${y+s}Q${x} ${y} ${x-s} ${y}Q${x} ${y} ${x} ${y-s}Z" fill="#fff"/>`;
+const GEO=[null,{p:'M18 6H82Q92 6 92 16V84Q92 94 82 94H18Q8 94 8 84V16Q8 6 18 6Z',i:'M26 16H74Q82 16 82 24V76Q82 84 74 84H26Q18 84 18 76V24Q18 16 26 16Z',x:'<path d="M33 28H67Q73 28 73 34V66Q73 72 67 72H33Q27 72 27 66V34Q27 28 33 28Z" fill="#3b4048"/>',k:'M50 33L63 50L50 67L37 50Z',d:1},
+{p:'M10 12Q10 6 16 6H84Q90 6 90 12L55 93Q50 99 45 93Z',i:'M22 19H78L53 78Q50 83 47 78Z',k:'M36 27H64L53 56Q50 61 47 56Z'},
+{p:'M50 4L96 50L50 96L4 50Z',i:'M50 22L78 50L50 78L22 50Z',k:'M50 37L63 50L50 63L37 50Z'},
+{p:'M18 8H82Q90 8 90 16V56L50 96L10 56V16Q10 8 18 8Z',i:'M26 22H74V54L50 82L26 54Z',k:'M38 36H62V53L50 67L38 53Z',x:'<path d="M20 15H80V55L50 88L20 55Z" fill="none" stroke="#FFE27A" stroke-opacity=".8" stroke-width="1.5"/>',s:[[9,52,4],[91,52,4]]},
+{p:'M26 8H74L96 50L74 92H26L4 50Z',i:'M32 22H68L84 50L68 78H32L16 50Z',k:'M41 36H59L69 50L59 64H41L31 50Z',x:'<path d="M72 91Q92 80 95 52" fill="none" stroke="#d9fbff" stroke-opacity=".7" stroke-width="2"/>',s:[[11,50,4],[89,50,4]]},
+{p:'M50 6L88 24L94 66L68 94H32L6 66L12 24Z',i:'M61.5 22.3L77.7 38.5V61.5L61.5 77.7H38.5L22.3 61.5V38.5L38.5 22.3Z',k:'M56.5 34.3L65.7 43.5V56.5L56.5 65.7H43.5L34.3 56.5V43.5L43.5 34.3Z',s:[[12,52,4],[88,52,4]]},
+{p:'M50 3L89 38Q92 50 89 62L50 97L11 62Q8 50 11 38Z',i:'M50 12Q58 36 82 50Q58 64 50 88Q42 64 18 50Q42 36 50 12Z',k:'M50 30Q54 42 62 50Q54 58 50 70Q46 58 38 50Q46 42 50 30Z',s:[[11,50,4],[89,50,4]]},
+{p:'M50 6A44 44 0 1 1 49.99 6Z',i:'M50 2Q56 40 98 50Q56 60 50 98Q44 60 2 50Q44 40 50 2Z',k:'M50 24Q54 44 76 50Q54 56 50 76Q46 56 24 50Q46 44 50 24Z',kc:['#7a1a52','#c0306e']}];
+const medal=(p,big)=>{const i=rk(p),px=big?130:76,W=c=>`<div class="mw k${i}${POP?' pop':''}" style="width:${px}px;height:${px}px;--c:${PAL[i]?PAL[i][1]:'#9aa3b2'}">${c}</div>`;
+if(!i)return W(`<svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="unranked"><circle cx="50" cy="50" r="40" fill="none" stroke="#9aa3b2" stroke-width="3" stroke-dasharray="6 5"/></svg>`);
+const g=GEO[i],[l,m,d]=PAL[i],u=++MID,sh=(q,a,b)=>`<path d="${q}" fill="${a}"/><path d="${q}" fill="${b}" clip-path="url(#rh)"/>`,kc=g.kc||[d,m],pc=i==8?'#5a2640':'#4a515b';
+let s=`<defs><clipPath id="c${u}"><path d="${g.p}"/></clipPath><radialGradient id="a${u}"><stop offset=".4" stop-color="${m}" stop-opacity=".6"/><stop offset="1" stop-color="${m}" stop-opacity="0"/></radialGradient></defs>`;
+if(i>=5)s+=`<circle class="au" cx="50" cy="50" r="${i>=7?68:60}" fill="url(#a${u})"/>`;
+if(i>=7)s+=`<g class="ry${i>7?' f':''}">${[0,1,2,3,4,5,6,7].map(k=>`<polygon points="50,50 46,-16 54,-16" fill="${m}" opacity=".26" transform="rotate(${k*45} 50 50)"/>`).join('')}</g>`;
+if(i==8)s+=`<g class="spl"><path d="${g.i}" fill="#e0457a" opacity=".5" transform="rotate(45 50 50)"/></g>`;
+s+=`<path d="${g.p}" fill="${pc}" stroke="${pc}" stroke-width="3" stroke-linejoin="round"/><path d="${g.p}" fill="url(#pl)" stroke="#fff" stroke-opacity=".4" stroke-width="1.5" stroke-linejoin="round"/>`;
+s+=(g.d?sh(g.i,'#2b2f35','#343941'):sh(g.i,m,l))+`<path d="${g.i}" fill="url(#gl)" stroke="#fff" stroke-opacity=".3"/>`+(g.x||'');
+s+=`<g class="${i>=5?'cb':''}">${sh(g.k,kc[0],kc[1])}<path d="${g.k}" fill="url(#gl)" opacity=".7"/></g>`;
+if(i>=3)s+=`<g clip-path="url(#c${u})"><g class="shn" style="animation-duration:${[0,0,0,6,4.5,3.8,3.2,2.8,2.4][i]}s"><rect x="-40" y="-10" width="22" height="120" fill="url(#shg)" transform="skewX(-20)"/></g></g>`;
+if(i==8)s+=[45,135,225,315].map(a=>`<polygon points="50,2 52.5,14 50,24 47.5,14" fill="#fff" transform="rotate(${a} 50 50)"/>`).join('')+SP(50,50,11);
+(g.s||[]).forEach(([x,y,z])=>s+=SP(x,y,z));
+if(i>=6){const n=[0,0,0,0,0,0,2,4,6][i],r=i==8?60:56;s+=`<g class="ob" style="animation-duration:${[0,0,0,0,0,0,10,7,5][i]}s">${[...Array(n)].map((_,k)=>{const a=k*6.2832/n;return SP(+(50+r*Math.cos(a)).toFixed(1),+(50+r*Math.sin(a)).toFixed(1),3)}).join('')}</g>`}
+return W(`<svg viewBox="0 0 100 100" width="100%" height="100%" style="overflow:visible" role="img" aria-label="${RANKS[i][0]}">${s}</svg>`)};
+const medalOld=(p,big)=>{const i=rk(p),c=RANKS[i][2],px=big?120:72;const b=i==0?`<polygon points="50,8 90,29 90,71 50,92 10,71 10,29" fill="none" stroke="#9aa3b2" stroke-width="3" stroke-dasharray="6 5"/>`:`<polygon points="50,6 92,28 92,72 50,94 8,72 8,28" fill="#39414c"/><g stroke-linejoin="round"><polygon points="${SH[i]}" fill="${c}" stroke="${c}" stroke-width="5"/><polygon points="${SH[i]}" fill="url(#gl)"/><polygon points="${SH[i]}" fill="#10141a" opacity=".78" transform="translate(50 50) scale(.5) translate(-50 -50)"/></g>`+(i==7?`<path d="M50 30V70" stroke="#7fe3b0" stroke-width="3"/>`:'')+(i==8?`<polygon points="50,28 57,43 72,50 57,57 50,72 43,57 28,50 43,43" fill="#ff7a9a" opacity=".9"/>`:'');return `<svg class="mdl${i>=5?' gw':''}${i>=7?' an':''}${POP?' pop':''}" viewBox="0 0 100 100" width="${px}" height="${px}" style="--c:${c}" role="img" aria-label="${RANKS[i][0]}">${b}</svg>`};
+const bar=p=>`<div class="bar"><i style="width:${Math.min(100,p||0)}%"></i></div>`;
+/* ビュー */
+function vHome(){const o=ovr(),td=dk(Date.now()),tp=S.plans.filter(p=>p.date==td),nx=S.plans.filter(p=>!p.done&&p.date>=td).sort((a,b)=>a.date<b.date?-1:1)[0],r2=S.subs.filter(s=>S.logs.some(l=>l.sid==s.id&&l.r>=2));
+return `<div class="card row"><div>${medal(o.p,1)}</div><div style="flex:1;min-width:180px"><div class="mu">全体進行度（1周目基準）</div><div style="font-size:34px;font-weight:700">${o.p==null?'—':o.p.toFixed(1)+'%'}</div>${bar(o.p)}<div class="mu">目標設定済み ${o.n}／14教科 ・${rinfo(o.p)}</div></div></div>
+<div class="row" style="margin-bottom:12px"><button data-a="tab" data-v="log">${S.timer?'タイマー稼働中 → 記録へ':'勉強を始める'}</button><button class="g" data-a="tab" data-v="log">記録を追加する</button></div>
+<div class="card grid"><div><div class="mu">今日</div><b>${fm(sumMs(x=>dk(x.start)==td))}</b></div><div><div class="mu">今週</div><b>${fm(sumMs(x=>x.start>=wk()))}</b></div><div><div class="mu">累計</div><b>${fm(sumMs(()=>1))}</b></div></div>
+<div class="card"><h2>今日の予定・次のタスク</h2>${tp.length?tp.map(p=>`<div class="${p.done?'done':''}">${p.done?'✔':'□'} ${E(sub(p.sid)?.name)} ${p.min}分 ${E(p.note)}</div>`).join(''):'<div class="mu">今日の予定はありません</div>'}${nx?`<div class="mu">次：${nx.date.replace(/-/g,'/')} ${E(sub(nx.sid)?.name)} ${nx.min}分</div>`:`<div class="mu">予定が未設定です。<a href="#" data-a="tab" data-v="sch">予定タブで提案を作成</a></div>`}</div>
+<h2>教科別</h2><div class="grid">${S.subs.map(s=>{const p=pct(s);return `<div class="card" style="margin:0"><b>${E(s.name)}</b>${p==null?`<div class="mu">目標未設定</div><a href="#" data-a="tab" data-v="set">目標を設定</a>`:`<div>${p.toFixed(0)}% <span class="tag">${RANKS[rk(p)][0]}</span></div>${bar(p)}`}</div>`}).join('')}</div>
+${r2.length?`<div class="card" style="margin-top:12px"><h2>2周目に入った教科</h2>${r2.map(s=>{const l=S.logs.filter(l=>l.sid==s.id&&l.r>=2).sort((a,b)=>b.at-a.at)[0];return `<div>${E(s.name)}：直近 ${E(l.ul)} ${E(rng(l))}（${l.r}周目）</div>`}).join('')}</div>`:''}`}
+const rng=l=>l.from!=null?(l.to!=null&&l.to!=l.from?l.from+'〜'+l.to:l.from):l.items.join('、');
+const LB={page:['何ページから','何ページまで'],sheet:['何枚目から','何枚目まで'],chapter:['何章から','何章まで'],question:['第何問から','第何問まで']};
+const ulist=(sid,keep)=>{const l=tlist(sub(sid)).map(x=>x[0].startsWith('o:')?'other':x[0]),k=UL.map(x=>x[0]).filter(x=>l.includes(x)||x==keep);return k.length?k:UL.map(x=>x[0])};
+const ueff=(sid,u,keep)=>{const l=ulist(sid,keep);return l.includes(u)?u:l[0]};
+const uopts=(sid,cur,keep)=>ulist(sid,keep).map(k=>`<option value="${k}"${k==cur?' selected':''}>${k=='other'&&sub(sid).on?E(sub(sid).on):UN[k]}</option>`).join('');
+function FLD(p,sid,un,v={}){const s=sub(sid),h=tlist(s).length?'':'<div class="mu" style="width:100%">この教科は目標が未設定のため全単位を表示しています（設定タブで単位を設定すると絞り込まれます）</div>';
+if(un=='other'){const nm=(v.unit=='other'&&v.ul)||s.on||'';return h+(nm?`<input type="hidden" id="${p}on" value="${E(nm)}">`:`<label class="f">単位名<input id="${p}on"></label>`)+`<label class="f">${E(nm||'その他')}の対象名（カンマ区切り）<input id="${p}it" value="${E(v.unit=='other'?v.items.join(','):'')}"></label>`}
+const L=LB[un];return h+`<label class="f">${L[0]}<input id="${p}fr" type="number" min="0" value="${v.unit==un&&v.from!=null?v.from:''}"></label><label class="f">${L[1]}（1つだけなら空欄）<input id="${p}to" type="number" min="0" value="${v.unit==un&&v.to!=null&&v.to!=v.from?v.to:''}"></label>`}
+function vLog(){return S.timer&&!ED?TM():vLogOld()}
+function TM(){const t=S.timer;
+if(!t)return `<div class="card"><h2>勉強を始める</h2><div class="row"><label class="f">教科<select id="tsid" data-u="t">${subOpts(S.last.sid)}</select></label><label class="f">周回<select id="trd">${opts([1,2,3,4,5].map(n=>[n,n+'周目']),S.last.round)}</select></label><label class="f">単位<select id="tun">${uopts(S.last.sid,ueff(S.last.sid,S.last.unit))}</select></label></div><div class="row" style="margin-top:8px"><button data-a="ts">開始</button><input id="tmin" type="number" min="1" placeholder="分" style="width:90px"><button class="g" data-a="tadd">時間だけ手動追加</button></div><div class="mu">開始すると、勉強中に「ここまで終わった」を追加でき、終了時にまとめて保存します。</div></div>`;
+const ds=t.draft.map(d=>`<div class="row" style="justify-content:space-between"><span>${d.ok?'○':'×'} ${E(d.ul)} ${E(rng(d))}（${d.r}周目）</span><button class="g" data-a="dd" data-id="${d.id}">削除</button></div>`).join('')||'<div class="mu">まだありません</div>';
+if(t.ending)return `<div class="card err"><h2>終了：${E(sub(t.sid).name)}</h2><div class="row"><label class="f">勉強時間（分・修正できます）<input id="emin" type="number" min="0" value="${Math.round(t.acc/6e4)}"></label></div><h2 style="margin-top:10px">今回の記録（${t.draft.length}件）</h2>${ds}<div class="row" style="margin-top:10px"><button data-a="tsv">保存</button><button class="g" data-a="tr2">戻って続ける</button><button class="g" data-a="tdi">破棄</button></div></div>`;
+return `<div class="card"><h2>勉強中：${E(sub(t.sid).name)}${t.since?'':'（一時停止中）'}</h2><div id="tm" style="font-size:36px;font-weight:700">${hms(tMs())}</div><div class="mu">開始 ${fd(t.start)}</div><div class="row">${t.since?'<button class="g" data-a="tp">一時停止</button>':'<button data-a="tr">再開</button>'}<button data-a="te">終了する</button></div></div><div class="card"><h2>ここまで終わった</h2><div class="row"><label class="f">単位<select id="dun" data-u="d">${uopts(t.sid,ueff(t.sid,t.un))}</select></label><label class="f">周回<select id="drd">${opts([1,2,3,4,5].map(n=>[n,n+'周目']),t.r)}</select></label><label class="f">結果<select id="dok">${opts([[1,'○ 完了'],[0,'× 未完了・要復習']],1)}</select></label></div><div class="row" id="dF" style="margin-top:8px">${FLD('d',t.sid,ueff(t.sid,t.un))}</div><div class="row" style="margin-top:10px"><button data-a="da">この範囲を追加</button></div><h2 style="margin-top:12px">今回の記録（${t.draft.length}件）</h2>${ds}</div>`}
+function vLogOld(){const e=ED&&S.logs.find(l=>l.id==ED),la=S.last,u=e?e.unit:la.unit,sid=e?e.sid:la.sid;
+const tm=S.timer?`<div class="card"><h2>勉強タイマー：${E(sub(S.timer.sid)?.name)}${S.timer.since?'':'（一時停止中）'}</h2><div id="tm" style="font-size:36px;font-weight:700">${hms(tMs())}</div><div class="mu">開始 ${fd(S.timer.start)}</div><div class="row">${S.timer.since?'<button class="g" data-a="tp">一時停止</button>':'<button data-a="tr">再開</button>'}<button data-a="te">終了して保存</button></div></div>`
+:`<div class="card"><h2>勉強タイマー</h2><div class="row"><select id="tsid">${subOpts(sid)}</select><button data-a="ts">開始</button></div><div class="row" style="margin-top:8px"><input id="tmin" type="number" min="1" placeholder="分" style="width:90px"><button class="g" data-a="tadd">手動で勉強時間を追加</button></div></div>`;
+return TM()+`<div class="card${e?' err':''}"><h2>${e?'記録を編集':'後から記録を追加'}</h2><div class="row"><label class="f">教科<select id="sid" data-u="m">${subOpts(sid)}</select></label><label class="f">周回<select id="rd">${opts([1,2,3,4,5].map(n=>[n,n+'周目']),e?e.r:la.round)}</select></label><label class="f">単位<select id="un" data-u="m">${uopts(sid,ueff(sid,u,e&&e.unit),e&&e.unit)}</select></label></div>
+<div class="row" id="F" style="margin-top:8px">${FLD('',sid,ueff(sid,u,e&&e.unit),e||{})}</div>
+
+<div class="row" style="margin-top:8px"><label class="f">結果<select id="ok">${opts([[1,'○ 完了'],[0,'× 未完了・要復習']],e?+e.ok:1)}</select></label><label class="f">タイトル（任意）<input id="ti" value="${E(e?.title)}"></label></div>
+<div class="row" style="margin-top:10px"><button data-a="sl">${e?'更新':'保存'}</button>${e?'<button class="g" data-a="ce">キャンセル</button>':''}</div><div class="mu">日時は自動で記録されます。${S.timer?'稼働中のタイマーの勉強セッションに紐づきます。':''}</div></div>`}
+function vAna(){const L=S.logs.filter(l=>(!F.sid||l.sid==F.sid)&&(!F.day||dk(l.at)==F.day)&&(!F.round||l.r==F.round)&&(F.res===''||l.ok==(F.res=='1'))).sort((a,b)=>b.at-a.at);
+const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return dk(d)}),dm=days.map(d=>sumMs(x=>dk(x.start)==d)),mx=Math.max(1,...dm),sm=S.subs.map(s=>[s,sumMs(x=>x.sid==s.id)]),sx=Math.max(1,...sm.map(x=>x[1]));
+const row=(a,b,m)=>`<div class="row"><span style="width:90px">${a}</span><div class="bar" style="flex:1"><i style="width:${b/m*100}%"></i></div><span class="mu" style="width:70px">${fm(b)}</span></div>`;
+return `<div class="card"><h2>絞り込み</h2><div class="row"><select data-f="sid"><option value="">全教科</option>${subOpts(F.sid)}</select><input type="date" data-f="day" value="${F.day}"><select data-f="round">${opts([['','全周回'],...[1,2,3,4,5].map(n=>[n,n+'周目'])],F.round)}</select><select data-f="res">${opts([['','○×すべて'],['1','○のみ'],['0','×のみ']],F.res)}</select></div></div>
+<div class="card"><h2>記録一覧（${L.length}件）</h2>${L.length?L.map(l=>`<div style="border-top:1px solid var(--ln);padding:8px 0"><div>${fd(l.at)} <b>${E(sub(l.sid)?.name)}</b> <span class="tag">${l.r}周目</span> <span class="tag">${l.ok?'○ 完了':'× 未完了'}</span></div><div>${E(l.ul)} ${E(rng(l))}（${l.items.length}件）${l.title?' ・'+E(l.title):''}</div><div class="row"><button class="g" data-a="ed" data-id="${l.id}">編集</button><button class="g" data-a="dl" data-id="${l.id}">削除</button></div></div>`).join(''):'<div class="mu">該当する記録がありません</div>'}</div>
+<div class="card"><h2>勉強時間（実績）</h2><div class="mu">今日 ${fm(sumMs(x=>dk(x.start)==days[0]))} ／ 今週 ${fm(sumMs(x=>x.start>=wk()))} ／ 累計 ${fm(sumMs(()=>1))}</div><h2 style="margin-top:10px">日別（直近7日）</h2>${days.map((d,i)=>row(d.slice(5).replace('-','/'),dm[i],mx)).join('')}<h2 style="margin-top:10px">教科別</h2>${sm.map(([s,v])=>row(E(s.name),v,sx)).join('')}</div>
+<div class="card"><h2>○／×・周回別</h2><div class="mu">○ ${S.logs.filter(l=>l.ok).length}件 ／ × ${S.logs.filter(l=>!l.ok).length}件</div>${S.subs.filter(s=>S.logs.some(l=>l.sid==s.id)).map(s=>{const m=Math.max(...S.logs.filter(l=>l.sid==s.id).map(l=>l.r));return `<div><b>${E(s.name)}</b>：${[...Array(m)].map((_,i)=>{const p=pct(s,i+1);return `${i+1}周目 ${p==null?'—':p.toFixed(0)+'%'}（完了${rcnt(s,i+1)}）`}).join(' ／ ')}</div>`}).join('')||'<div class="mu">記録がありません</div>'}</div>`}
+function vSch(){const td=dk(Date.now()),n=PV=='day'?1:7,c=S.cfg;let h=`<div class="card"><h2>学習できる条件</h2><div class="row">${'日月火水木金土'.split('').map((w,i)=>`<label><input type="checkbox" data-c="d" data-d="${i}"${c.days.includes(i)?' checked':''}> ${w}</label>`).join('')}</div><div class="row" style="margin-top:8px"><label class="f">1日の勉強時間（分）<input type="number" min="5" step="5" data-c="min" value="${c.min}"></label></div><div class="row" style="margin-top:8px"><button data-a="sg">今週の予定を提案</button><button class="g" data-a="pv">${PV=='day'?'週別で見る':'日別で見る'}</button></div><div class="mu">教科の試験日・優先度は設定タブで入力。提案は未完了の自動予定のみ作り直し、完了済みや記録は消しません。</div></div>`;
+for(let i=0;i<n;i++){const d=new Date();d.setDate(d.getDate()+i);const k=dk(d),ps=S.plans.filter(p=>p.date==k);h+=`<div class="card"><b>${k.replace(/-/g,'/')}（${'日月火水木金土'[d.getDay()]}）</b> <span class="mu">予定 ${ps.reduce((a,p)=>a+p.min,0)}分 ／ 実績 ${fm(sumMs(x=>dk(x.start)==k))}</span>${ps.map(p=>`<div class="row" style="margin-top:6px"><input type="checkbox" data-a="pd" data-id="${p.id}"${p.done?' checked':''}><select data-p="sid" data-id="${p.id}">${subOpts(p.sid)}</select><input type="date" data-p="date" data-id="${p.id}" value="${p.date}"><input type="number" min="5" step="5" style="width:80px" data-p="min" data-id="${p.id}" value="${p.min}"><button class="g" data-a="px" data-id="${p.id}">削除</button></div>`).join('')||'<div class="mu">予定なし</div>'}</div>`}
+return h+`<div class="card"><h2>予定を追加</h2><div class="row"><input id="pdt" type="date" value="${td}"><select id="psb">${subOpts(S.last.sid)}</select><input id="pmn" type="number" min="5" step="5" value="30" style="width:80px"><input id="pnt" placeholder="メモ（任意）"><button data-a="pa">追加</button></div></div>`}
+function vMed(){const o=ovr();return `<div class="card row"><div>${medal(o.p,1)}</div><div><h2>全体</h2><div>${RANKS[rk(o.p)][0]}</div><div class="mu">${rinfo(o.p)}</div></div></div><div class="grid">${S.subs.map(s=>{const p=pct(s);return `<div class="card" style="margin:0;text-align:center"><div style="display:flex;justify-content:center">${medal(p)}</div><b>${E(s.name)}</b><div>${RANKS[rk(p)][0]}</div><div class="mu">${p==null?'目標未設定':p.toFixed(1)+'%'}${p!=null&&RANKS[rk(p)+1]?` ／ 次まで ${(RANKS[rk(p)+1][1]-p).toFixed(1)}%`:''}</div></div>`}).join('')}</div>`}
+function vSet(){const f=(s,k,l,v)=>`<label class="f">${l}<input type="number" min="0" data-s="${k}" data-i="${s.id}" value="${v||''}"></label>`;
+return (loadErr?`<div class="card err">${loadErr}</div>`:'')+`<div class="card"><h2>表示</h2><div class="row"><label class="f">テーマ<select data-g="theme">${opts([['','自動（端末設定）'],['light','ライト'],['dark','ダーク']],S.theme)}</select></label><label><input type="checkbox" data-g="dbg"${S.dbg?' checked':''}> デバッグモード（数学αから順に unranked→iron→…→immortal を表示。実際の進行度は変わりません）</label></div></div>`+S.subs.map(s=>`<details class="card"><summary><b>${E(s.name)}</b> <span class="mu">${s.exam?s.exam.replace(/-/g,'/'):'試験日未設定'}</span></summary><div class="row" style="margin-top:8px"><label class="f">試験日<input type="date" data-s="exam" data-i="${s.id}" value="${s.exam}"></label><label class="f">優先度<select data-s="pri" data-i="${s.id}">${opts([[3,'高'],[2,'中'],[1,'低']],s.pri)}</select></label></div><div class="mu" style="margin-top:6px">目標数（単位ごと。未入力は進行度の対象外）</div><div class="row">${f(s,'page','ページ',s.t.page)}${f(s,'sheet','枚',s.t.sheet)}${f(s,'chapter','章',s.t.chapter)}${f(s,'question','問',s.t.question)}</div><div class="row"><label class="f">その他の単位名<input data-s="on" data-i="${s.id}" value="${E(s.on)}"></label>${f(s,'ot','その他の目標数',s.ot)}</div></details>`).join('')+
+`<div class="card"><h2>データ管理</h2><div class="row"><button data-a="ex">JSONを表示</button><button class="g" data-a="csv">CSVを表示</button><button class="g" data-a="cp">コピー</button></div><textarea id="dump" rows="5" placeholder="ここに書き出し結果が表示されます">${E(dump)}</textarea><h2 style="margin-top:10px">復元</h2><textarea id="imp" rows="4" placeholder="エクスポートしたJSONを貼り付け"></textarea><div class="row" style="margin-top:6px"><button data-a="im">JSONから復元</button><button class="g" data-a="rs">全データをリセット</button></div><div class="mu">保存先：このブラウザのlocalStorage。復元・リセット前にJSONを控えてください。</div></div>`}
+function render(){const v={home:vHome,sch:vSch,log:vLog,ana:vAna,med:vMed,set:vSet}[tab]();$('app').innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient><linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><linearGradient id="shg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="rh"><rect x="50" y="-20" width="80" height="140"/></clipPath></defs></svg><main><div class="row" style="justify-content:space-between;margin-bottom:10px"><h1>📚 期末試験 学習管理</h1><span class="mu">${fd(Date.now())}</span></div>${v}</main><nav>${TABS.map(([k,t])=>`<button data-a="tab" data-v="${k}" class="${k==tab?'on':''}">${t}</button>`).join('')}</nav>`;POP=false;document.documentElement.dataset.theme=S.theme||'';if(!S.theme)delete document.documentElement.dataset.theme}
+/* 操作 */
+const A={
+tab:d=>{tab=d.v;if(tab!='log')ED=null;render();scrollTo(0,0)},
+ts:()=>{const sid=+$('tsid').value;S.last.sid=sid;const n=Date.now();S.timer={id:uid(),sid,start:n,acc:0,since:n};save();render()},
+tp:()=>{S.timer.acc+=Date.now()-S.timer.since;S.timer.since=null;save();render()},
+tr:()=>{S.timer.since=Date.now();save();render()},
+te:()=>{const t=S.timer,n=Date.now(),ms=tMs();S.sess.push({id:t.id,sid:t.sid,start:t.start,end:n,pausedMs:Math.max(0,n-t.start-ms),ms});S.timer=null;save();render();toast('保存しました：'+fm(ms))},
+tadd:()=>{const m=+$('tmin').value;if(!(m>0)){toast('分を入力してください');return}const n=Date.now();S.sess.push({id:uid(),sid:+$('tsid').value,start:n-m*6e4,end:n,pausedMs:0,ms:m*6e4,manual:true});save();render();toast(m+'分を追加しました')},
+sl:()=>{const un=$('un').value,sid=+$('sid').value,r=+$('rd').value,e=ED&&S.logs.find(l=>l.id==ED);let items=[],from=null,to=null,ul=UN[un],uk=un;
+if(un=='other'){const nm=$('on').value.trim();items=$('it').value.split(/[,、，]/).map(x=>x.trim()).filter(Boolean);if(!nm||!items.length){toast('単位名と対象名を入力してください');return}ul=nm;uk='o:'+nm}
+else{from=$('fr').value===''?null:+$('fr').value;to=$('to').value===''?from:+$('to').value;if(from==null||to<from||to-from>2000){toast('対象の番号・範囲を正しく入力してください');return}for(let i=from;i<=to;i++)items.push(String(i))}
+const o={id:e?e.id:uid(),sid,r,unit:un,uk,ul,items,from,to,ok:$('ok').value=='1',title:$('ti').value.trim(),at:e?e.at:Date.now(),sess:e?e.sess:(S.timer?S.timer.id:null)};
+if(e)S.logs[S.logs.indexOf(e)]=o;else S.logs.push(o);S.last={sid,round:r,unit:un};if(un=='other'){sub(sid).on=ul}ED=null;commit();toast(e?'更新しました':'保存しました')},
+ce:()=>{ED=null;render()},ed:d=>{ED=d.id;tab='log';render();scrollTo(0,0)},
+dl:async d=>{if(await ask('この記録を削除しますか？進行度も再計算されます。')){S.logs=S.logs.filter(l=>l.id!=d.id);commit()}},
+sg:()=>{const td=dk(Date.now()),ex=S.subs.filter(s=>s.exam&&s.exam>=td);if(!ex.length||!S.cfg.days.length){toast('先に設定タブで試験日を入力し、勉強する曜日を選んでください');return}
+S.plans=S.plans.filter(p=>!(p.auto&&!p.done&&p.date>=td));
+for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const k=dk(d);if(!S.cfg.days.includes(d.getDay()))continue;
+const c=ex.filter(s=>s.exam>=k).map(s=>[s,s.pri/(Math.round((new Date(s.exam)-new Date(k))/864e5)+2)]).sort((a,b)=>b[1]-a[1]).slice(0,3);if(!c.length)continue;const t=c.reduce((a,x)=>a+x[1],0);
+c.forEach(([s,w])=>S.plans.push({id:uid(),date:k,sid:s.id,min:Math.max(5,Math.round(S.cfg.min*w/t/5)*5),done:false,auto:true,note:''}))}
+commit();toast('予定を提案しました。自由に編集できます')},
+pv:()=>{PV=PV=='day'?'week':'day';render()},
+pa:()=>{if(!$('pdt').value){toast('日付を入力してください');return}S.plans.push({id:uid(),date:$('pdt').value,sid:+$('psb').value,min:+$('pmn').value||30,done:false,auto:false,note:$('pnt').value.trim()});commit()},
+pd:d=>{const p=S.plans.find(p=>p.id==d.id);p.done=!p.done;commit()},
+px:d=>{S.plans=S.plans.filter(p=>p.id!=d.id);commit()},
+ex:()=>{dump=JSON.stringify(S,null,1);render()},
+csv:()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';dump='日時,教科,周回,単位,対象,結果,タイトル\n'+S.logs.sort((a,b)=>a.at-b.at).map(l=>[fd(l.at),sub(l.sid)?.name,l.r,l.ul,rng(l),l.ok?'○':'×',l.title].map(q).join(',')).join('\n');render()},
+cp:()=>{const t=$('dump');if(!t.value){toast('先に書き出してください');return}t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}toast('コピーしました')},
+th:()=>{S.theme=S.theme==''?'light':S.theme=='light'?'dark':'';save();render()},
+im:async()=>{let o;try{o=JSON.parse($('imp').value);if(!valid(o))throw 0}catch(e){toast('形式が正しくないため復元しませんでした。既存データは変更されていません');return}
+if(await ask('現在のデータを置き換えます。現在のデータのバックアップは取りましたか？')){S=Object.assign(def(),o);noSave=false;loadErr='';commit();toast('復元しました')}},
+rs:async()=>{if(await ask('すべてのデータを削除します。よろしいですか？')&&await ask('本当に削除しますか？この操作は元に戻せません。')){S=def();noSave=false;loadErr='';dump='';commit();toast('リセットしました')}}};
+A.ts=()=>{const sid=+$('tsid').value,r=+$('trd').value,un=$('tun').value,n=Date.now();S.last={...S.last,sid,round:r,unit:un};S.timer={id:uid(),sid,start:n,acc:0,since:n,r,un,draft:[]};save();render()};
+A.te=()=>{const t=S.timer;if(t.since){t.acc+=Date.now()-t.since;t.since=null}t.ending=true;save();render()};
+A.tr2=()=>{const t=S.timer;t.ending=false;t.since=Date.now();save();render()};
+A.tdi=async()=>{if(await ask('この勉強の時間と記録を破棄しますか？')){S.timer=null;save();render()}};
+A.dd=d=>{S.timer.draft=S.timer.draft.filter(x=>x.id!=d.id);save();render()};
+A.da=()=>{const t=S.timer,un=$('dun').value,r=+$('drd').value;let items=[],from=null,to=null,ul=UN[un],uk=un;
+if(un=='other'){const nm=$('don').value.trim();items=$('dit').value.split(/[,、，]/).map(x=>x.trim()).filter(Boolean);if(!nm||!items.length){toast('単位名と対象名を入力してください');return}ul=nm;uk='o:'+nm}
+else{from=$('dfr').value===''?null:+$('dfr').value;to=$('dto').value===''?from:+$('dto').value;if(from==null||to<from||to-from>2000){toast('対象の番号・範囲を正しく入力してください');return}for(let i=from;i<=to;i++)items.push(String(i))}
+t.draft.push({id:uid(),sid:t.sid,r,unit:un,uk,ul,items,from,to,ok:$('dok').value=='1',title:''});t.un=un;t.r=r;S.last.unit=un;S.last.round=r;save();render()};
+A.tsv=()=>{const t=S.timer,ms=Math.max(0,+$('emin').value||0)*6e4,n=Date.now();if(!ms&&!t.draft.length){S.timer=null;save();render();toast('保存するものがなかったため終了しました');return}
+if(ms)S.sess.push({id:t.id,sid:t.sid,start:t.start,end:n,pausedMs:Math.max(0,n-t.start-ms),ms});
+t.draft.forEach(d=>{S.logs.push({...d,at:n,sess:t.id});if(d.unit=='other')sub(d.sid).on=d.ul});S.timer=null;commit();toast('保存しました：'+fm(ms)+'・記録'+t.draft.length+'件')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.tagName=='A')e.preventDefault();A[b.dataset.a]?.(b.dataset)});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+if(d.u){const k=d.u;if(k=='t'){$('tun').innerHTML=uopts(+t.value,ueff(+t.value,$('tun').value))}else if(k=='m'){if(t.id=='sid')$('un').innerHTML=uopts(+t.value,ueff(+t.value,$('un').value));$('F').innerHTML=FLD('',+$('sid').value,$('un').value)}else $('dF').innerHTML=FLD('d',S.timer.sid,$('dun').value)}
+else if(d.f!==undefined){F[d.f]=t.value;render()}
+else if(d.p){const p=S.plans.find(p=>p.id==d.id);p[d.p]=d.p=='sid'||d.p=='min'?+t.value:t.value;if(d.p=='min'&&!(p.min>0))p.min=5;p.auto=false;commit()}
+else if(d.c){if(d.c=='min')S.cfg.min=Math.max(5,+t.value||60);else{const n=+d.d;S.cfg.days=S.cfg.days.filter(x=>x!=n);if(t.checked)S.cfg.days.push(n)}save()}
+else if(d.s){const s=S.subs[+d.i],k=d.s;if(k=='exam')s.exam=t.value;else if(k=='pri')s.pri=+t.value;else if(k=='on')s.on=t.value.trim();else if(k=='ot')s.ot=Math.max(0,+t.value||0);else s.t[k]=Math.max(0,+t.value||0);commit(false)}
+else if(d.g){if(d.g=='theme')S.theme=t.value;else S.dbg=t.checked;commit()}});
+setInterval(()=>{const t=$('tm');if(t&&S.timer)t.textContent=hms(tMs())},500);
+commit();
+</script></body></html>
